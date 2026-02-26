@@ -189,7 +189,7 @@ def generate(total_tickets, start_number, logo_path, qr_url, output_path,
     # EXACT COLUMN WIDTHS from original (in chars)
     # Pattern per ticket: [34.7, 5.7, 6.5, 2.5, 34.7, 5.3, 6.5, 1.7]
     # ========================
-    col_widths = [34.7, 5.7, 6.5, 11.4, 30, 5.3, 10, 1.7]
+    col_widths = [34.7, 4.5, 6.5, 1, 11.4, 30, 4.5, 10, 1.7]
 
     # Row heights per block (in points)
     # Block 0: [16, 14.2, 1.5, 14, 14, 14, 16.5, 5.2]
@@ -235,38 +235,38 @@ def generate(total_tickets, start_number, logo_path, qr_url, output_path,
                 ws.cell(row=br, column=bc+2, value=ticket_num).font = f_no_num
                 ws.cell(row=br, column=bc+2).alignment = a_gen_vc
 
-                ws.cell(row=br, column=bc+5, value="No.").font = f_no_label
-                ws.cell(row=br, column=bc+5).alignment = a_right_vc
-                ws.cell(row=br, column=bc+6, value=ticket_num).font = f_no_num
-                ws.cell(row=br, column=bc+6).alignment = a_gen_vc
+                ws.cell(row=br, column=bc+6, value="No.").font = f_no_label
+                ws.cell(row=br, column=bc+6).alignment = a_right_vc
+                ws.cell(row=br, column=bc+7, value=ticket_num).font = f_no_num
+                ws.cell(row=br, column=bc+7).alignment = a_gen_vc
 
                 # --- ROW 1: School names ---
                 ws.cell(row=br+1, column=bc, value="=Config!C4").font = f_school
                 ws.cell(row=br+1, column=bc).alignment = a_gen_vc
-                ws.cell(row=br+1, column=bc+3, value="=Config!C17").font = f_med
-                ws.cell(row=br+1, column=bc+3).alignment = a_center_vc
-                ws.cell(row=br+1, column=bc+4, value="=Config!C5").font = f_school
-                ws.cell(row=br+1, column=bc+4).alignment = a_gen_vc
+                ws.cell(row=br+1, column=bc+4, value="=Config!C17").font = f_med
+                ws.cell(row=br+1, column=bc+4).alignment = a_center_vc
+                ws.cell(row=br+1, column=bc+5, value="=Config!C5").font = f_school
+                ws.cell(row=br+1, column=bc+5).alignment = a_gen_vc
 
                 # --- ROW 2: tiny spacer (1.5pt) — empty ---
 
                 # --- ROW 3: Descriptions ---
                 ws.cell(row=br+3, column=bc, value="=Config!C6").font = f_desc_fr
                 ws.cell(row=br+3, column=bc).alignment = a_gen_vc
-                ws.cell(row=br+3, column=bc+4, value="=Config!C7").font = f_desc_no
-                ws.cell(row=br+3, column=bc+4).alignment = a_gen_vc
+                ws.cell(row=br+3, column=bc+5, value="=Config!C7").font = f_desc_no
+                ws.cell(row=br+3, column=bc+5).alignment = a_gen_vc
 
                 # --- ROW 4: Nom / Trekning (Trekning merges rows 4-5) ---
                 ws.cell(row=br+4, column=bc, value="=Config!C13").font = f_nom
                 ws.cell(row=br+4, column=bc).alignment = a_gen_vc
 
-                trekning_cell = ws.cell(row=br+4, column=bc+4)
+                trekning_cell = ws.cell(row=br+4, column=bc+5)
                 trekning_cell.value = '=Config!C15&Config!C8'
                 trekning_cell.font = f_trekning
                 trekning_cell.alignment = a_wrap_vc
                 ws.merge_cells(
-                    start_row=br+4, start_column=bc+4,
-                    end_row=br+5, end_column=bc+4
+                    start_row=br+4, start_column=bc+5,
+                    end_row=br+5, end_column=bc+5
                 )
 
                 # --- ROW 5: Tel ---
@@ -276,10 +276,10 @@ def generate(total_tickets, start_number, logo_path, qr_url, output_path,
                 # --- ROW 6: Results + Price ---
                 ws.cell(row=br+6, column=bc, value="=Config!C10").font = f_results
                 ws.cell(row=br+6, column=bc).alignment = a_gen_vc
-                ws.cell(row=br+6, column=bc+4, value="=Config!C11").font = f_results
-                ws.cell(row=br+6, column=bc+4).alignment = a_gen_vc
-                ws.cell(row=br+6, column=bc+6, value="=Config!C9").font = f_price
-                ws.cell(row=br+6, column=bc+6).alignment = a_right_vc
+                ws.cell(row=br+6, column=bc+5, value="=Config!C11").font = f_results
+                ws.cell(row=br+6, column=bc+5).alignment = a_gen_vc
+                ws.cell(row=br+6, column=bc+7, value="=Config!C9").font = f_price
+                ws.cell(row=br+6, column=bc+7).alignment = a_right_vc
 
                 # --- ROW 7: separator border (thin bottom, black) ---
                 for dc in range(COLS_PER_TICKET):
@@ -298,7 +298,7 @@ def generate(total_tickets, start_number, logo_path, qr_url, output_path,
                         logo_img = XlImage(logo_resized_path)
                         logo_img.width = logo_px
                         logo_img.height = logo_px
-                        logo_cell = f"{get_column_letter(bc+3)}{br+2}"
+                        logo_cell = f"{get_column_letter(bc+4)}{br+2}"
                         ws.add_image(logo_img, logo_cell)
                     except: pass
 
@@ -307,7 +307,7 @@ def generate(total_tickets, start_number, logo_path, qr_url, output_path,
                         qr_img = XlImage(qr_resized_path)
                         qr_img.width = qr_px
                         qr_img.height = qr_px
-                        qr_cell = f"{get_column_letter(bc+6)}{br+1}"
+                        qr_cell = f"{get_column_letter(bc+7)}{br+1}"
                         ws.add_image(qr_img, qr_cell)
                     except: pass
 
