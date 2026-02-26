@@ -5,7 +5,7 @@ Lottery Ticket Template Generator v2 — exact match to original layout
 import argparse, os, sys
 
 def generate(total_tickets, start_number, logo_path, qr_url, output_path,
-             logo_px=70, qr_px=55):
+             logo_px=70, qr_px=55, logo_bw=False):
     import openpyxl
     from openpyxl.styles import Font, Alignment, Border, Side, PatternFill
     from openpyxl.utils import get_column_letter
@@ -64,8 +64,12 @@ def generate(total_tickets, start_number, logo_path, qr_url, output_path,
         # Resize to PRINT_RES (not display size) for crisp PDF output
         if max(bg.size) > PRINT_RES:
             bg = bg.resize((PRINT_RES, PRINT_RES), PILImage.LANCZOS)
+        if logo_bw:
+            gray = bg.convert('L')
+            bg = gray.point(lambda x: 0 if x < 180 else 255, '1').convert('RGB')
         bg.save(logo_resized_path, optimize=True)
-        print(f"  Logo: {logo_path} (file {bg.size[0]}px, display {logo_px}px)")
+        bw_label = " [B&W]" if logo_bw else ""
+        print(f"  Logo: {logo_path} (file {bg.size[0]}px, display {logo_px}px){bw_label}")
     else:
         print("  WARNING: No --logo provided. Tickets will have QR only, no sponsor logo.")
 
@@ -412,12 +416,14 @@ Examples:
                         help="Logo thumbnail max dimension in pixels (default 80)")
     parser.add_argument("--qr-px", type=int, default=80,
                         help="QR code thumbnail max dimension in pixels (default 80)")
+    parser.add_argument("--logo-bw", action="store_true",
+                        help="Convert logo to pure black & white")
     args = parser.parse_args()
 
     print("Lottery Ticket Generator v2")
     print("===========================")
     generate(args.tickets, args.start, args.logo, args.qr_url, args.output,
-             args.logo_px, args.qr_px)
+             args.logo_px, args.qr_px, args.logo_bw)
 
 if __name__ == "__main__":
     main()
