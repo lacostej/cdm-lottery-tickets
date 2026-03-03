@@ -4,7 +4,8 @@ if [ ! -d env ]; then
 fi
 ./env/bin/python3 generate_lottery_tickets.py \
    --qr-url "https://lfo.no/resultat-de-la-loterie-classe-de-mer-2026/" \
-   --tickets 7000 --logo "logo de la casa_small.png" --logo-bw
+   --tickets 7000 --logo "logo de la casa_small.png" --logo-bw \
+   --margin-top 0 --margin-bottom 0 --margin-left 0 --margin-right 0
 
 #./env/bin/python3 apply_formatting.py
 #./env/bin/python3 propagate_layout.py

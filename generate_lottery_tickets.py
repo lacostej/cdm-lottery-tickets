@@ -5,7 +5,8 @@ Lottery Ticket Template Generator v2 — exact match to original layout
 import argparse, os, sys
 
 def generate(total_tickets, start_number, logo_path, qr_url, output_path,
-             logo_px=70, qr_px=55, logo_bw=False):
+             logo_px=70, qr_px=55, logo_bw=False,
+             margin_top=0.0, margin_bottom=0.0, margin_left=0.0, margin_right=0.0):
     import openpyxl
     from openpyxl.styles import Font, Alignment, Border, Side, PatternFill
     from openpyxl.utils import get_column_letter
@@ -189,7 +190,7 @@ def generate(total_tickets, start_number, logo_path, qr_url, output_path,
     # EXACT COLUMN WIDTHS from original (in chars)
     # Pattern per ticket: [34.7, 5.7, 6.5, 2.5, 34.7, 5.3, 6.5, 1.7]
     # ========================
-    col_widths = [34.7, 4.5, 6.5, 1, 11.4, 30, 4.5, 10, 1.7]
+    col_widths = [34.7, 4.5, 6.5, 1, 11.4, 29.5, 4.5, 10.5, 1.7, 11]
 
     # Row heights per block (in points)
     # Block 0: [16, 14.2, 1.5, 14, 14, 14, 16.5, 5.2]
@@ -322,7 +323,8 @@ def generate(total_tickets, start_number, logo_path, qr_url, output_path,
         ws.page_setup.paperSize = 9  # A4
         ws.page_setup.scale = 92
         ws.page_margins = PageMargins(
-            top=0.12, bottom=0.20, left=0.42, right=0.15,
+            top=margin_top, bottom=margin_bottom,
+            left=margin_left, right=margin_right,
             header=0.0, footer=0.0
         )
         ws.print_options.gridLines = False
@@ -418,12 +420,21 @@ Examples:
                         help="QR code thumbnail max dimension in pixels (default 80)")
     parser.add_argument("--logo-bw", action="store_true",
                         help="Convert logo to pure black & white")
+    parser.add_argument("--margin-top", type=float, default=0.0,
+                        help="Top page margin in inches (default 0.0)")
+    parser.add_argument("--margin-bottom", type=float, default=0.0,
+                        help="Bottom page margin in inches (default 0.0)")
+    parser.add_argument("--margin-left", type=float, default=0.0,
+                        help="Left page margin in inches (default 0.0)")
+    parser.add_argument("--margin-right", type=float, default=0.0,
+                        help="Right page margin in inches (default 0.0)")
     args = parser.parse_args()
 
     print("Lottery Ticket Generator v2")
     print("===========================")
     generate(args.tickets, args.start, args.logo, args.qr_url, args.output,
-             args.logo_px, args.qr_px, args.logo_bw)
+             args.logo_px, args.qr_px, args.logo_bw,
+             args.margin_top, args.margin_bottom, args.margin_left, args.margin_right)
 
 if __name__ == "__main__":
     main()
