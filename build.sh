@@ -2,9 +2,15 @@ if [ ! -d env ]; then
 	python3 -m venv env
 	./env/bin/pip3 install -r requirements.txt
 fi
+
+TICKETS=7000
+if [ "$1" = "test" ]; then
+	TICKETS=400
+fi
+
 ./env/bin/python3 generate_lottery_tickets.py \
    --qr-url "https://lfo.no/resultat-de-la-loterie-classe-de-mer-2026/" \
-   --tickets 7000 --logo "logo de la casa_small.png" --logo-bw \
+   --tickets $TICKETS --logo "logo de la casa_small.png" --logo-bw \
    --margin-top 0 --margin-bottom 0 --margin-left 0 --margin-right 0
 
 #./env/bin/python3 apply_formatting.py
