@@ -33,24 +33,24 @@ def apply(input_path, output_path):
     # row_offset/col_offset are relative to ticket block base (br, bc)
     FONT_MAP = {
         4:  ("Arial",              True,  [(1, 0)]),              # School FR
-        5:  ("Arial",              True,  [(1, 4)]),              # School NO
+        5:  ("Arial",              True,  [(1, 5)]),              # School NO
         6:  ("Arial",              False, [(3, 0)]),              # Desc FR
-        7:  ("Arial",              False, [(3, 4)]),              # Desc NO
-        8:  ("Arial",              False, [(4, 4)]),              # Trekning/Date
-        9:  ("Century Schoolbook", True,  [(6, 6)]),              # Price
+        7:  ("Arial",              False, [(3, 5)]),              # Desc NO
+        8:  ("Arial",              False, [(4, 5)]),              # Trekning/Date
+        9:  ("Century Schoolbook", True,  [(6, 7)]),              # Price
         10: ("Arial",              False, [(6, 0)]),              # Results FR
-        11: ("Arial",              False, [(6, 4)]),              # Results NO
+        11: ("Arial",              False, [(6, 5)]),              # Results NO
         13: ("Arial",              False, [(4, 0)]),              # Nom label
         14: ("Arial",              False, [(5, 0)]),              # Tel label
-        15: ("Arial",              False, [(4, 4)]),              # Trekning prefix (same cell as 8)
-        17: ("Arial",              True,  [(1, 3)]),              # "med" connector
+        15: ("Arial",              False, [(4, 5)]),              # Trekning prefix (same cell as 8)
+        17: ("Arial",              True,  [(1, 4)]),              # "med" connector
     }
 
     TICKETS_PER_SHEET = 200
     TICKETS_ACROSS = 25
     TICKET_ROWS = 8
     ROWS_PER_BLOCK = 8
-    COLS_PER_TICKET = 8
+    COLS_PER_TICKET = 9
 
     ticket_sheets = [s for s in wb.sheetnames if s != 'Config']
     total_cells = 0

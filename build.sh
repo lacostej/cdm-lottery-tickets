@@ -5,7 +5,7 @@ fi
 
 TICKETS=7000
 if [ "$1" = "test" ]; then
-	TICKETS=400
+	TICKETS=40
 fi
 
 ./env/bin/python3 generate_lottery_tickets.py \

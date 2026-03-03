@@ -70,20 +70,20 @@ def propagate(input_path, output_path, apply_fonts=False):
         if sizes:
             FONT_MAP = {
                 4:  ("Arial",              True,  [(1, 0)]),
-                5:  ("Arial",              True,  [(1, 4)]),
+                5:  ("Arial",              True,  [(1, 5)]),
                 6:  ("Arial",              False, [(3, 0)]),
-                7:  ("Arial",              False, [(3, 4)]),
-                8:  ("Arial",              False, [(4, 4)]),
-                9:  ("Century Schoolbook", True,  [(6, 6)]),
+                7:  ("Arial",              False, [(3, 5)]),
+                8:  ("Arial",              False, [(4, 5)]),
+                9:  ("Century Schoolbook", True,  [(6, 7)]),
                 10: ("Arial",              False, [(6, 0)]),
-                11: ("Arial",              False, [(6, 4)]),
+                11: ("Arial",              False, [(6, 5)]),
                 13: ("Arial",              False, [(4, 0)]),
                 14: ("Arial",              False, [(5, 0)]),
-                15: ("Arial",              False, [(4, 4)]),
-                17: ("Arial",              True,  [(1, 3)]),
+                15: ("Arial",              False, [(4, 5)]),
+                17: ("Arial",              True,  [(1, 4)]),
             }
             ROWS_PER_BLOCK = 8
-            COLS_PER_TICKET = 8
+            COLS_PER_TICKET = 9
             total_cells = 0
             for sheet_name in ticket_sheets:
                 ws = wb[sheet_name]
