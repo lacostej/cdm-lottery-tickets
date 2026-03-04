@@ -190,12 +190,12 @@ def generate(total_tickets, start_number, logo_path, qr_url, output_path,
     # EXACT COLUMN WIDTHS from original (in chars)
     # Pattern per ticket: [34.7, 5.7, 6.5, 2.5, 34.7, 5.3, 6.5, 1.7]
     # ========================
-    col_widths = [34.7, 4.5, 6.5, 3, 2, 2, 1.5, 11.4, 30, 4.5, 12, 1.7]
+    col_widths = [34.7, 4.5, 6.5, 3, 2, 2, 1.5, 12.5, 31, 5, 12, 1.7]
 
     # Row heights per block (in points)
     # Block 0: [16, 14.2, 1.5, 14, 14, 14, 16.5, 5.2]
     # Block 1+: [22.5, 14.2, 1.5, 14, 14, 14, 16.5, 3.8]
-    row_heights_b0 = [22.5, 14.2, 1.5, 16.8, 16.8, 16.8, 20, 3.8]
+    row_heights_b0 = [22.5, 17.5, 1.5, 16.8, 16.8, 16.8, 20, 3.8]
     row_heights_bn = row_heights_b0
 
     # ========================
