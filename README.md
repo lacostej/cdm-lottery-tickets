@@ -25,22 +25,16 @@ Each ticket includes:
 ```
 
 This will:
-1. Create a Python virtual environment (if needed) and install dependencies
+1. Create the virtual environment and install dependencies via `uv run` (if needed)
 2. Generate the Excel file with 7000 tickets
 3. Export to PDF via LibreOffice
 
 ## Requirements
 
-- Python 3
+- [uv](https://docs.astral.sh/uv/) (installs Python 3.13 itself if missing)
 - LibreOffice (for PDF export only, must be installed at `/Applications/LibreOffice.app` on macOS)
 
-Python dependencies (installed automatically by `build.sh`):
-
-```
-openpyxl
-pillow
-qrcode
-```
+Python dependencies are declared in `pyproject.toml` and locked in `uv.lock`; `uv run` installs them automatically.
 
 ## Scripts
 
@@ -49,7 +43,7 @@ qrcode
 Main generator. Creates the Excel workbook from scratch.
 
 ```bash
-python generate_lottery_tickets.py [OPTIONS]
+uv run generate_lottery_tickets.py [OPTIONS]
 ```
 
 | Option | Default | Description |
@@ -68,8 +62,8 @@ python generate_lottery_tickets.py [OPTIONS]
 Re-applies font sizes from the Config sheet (column D) to all tickets. Useful after manually editing font sizes in the Config sheet.
 
 ```bash
-python apply_formatting.py loterie_2026_template.xlsx
-python apply_formatting.py input.xlsx -o output.xlsx
+uv run apply_formatting.py loterie_2026_template.xlsx
+uv run apply_formatting.py input.xlsx -o output.xlsx
 ```
 
 ### `propagate_layout.py`
@@ -77,9 +71,9 @@ python apply_formatting.py input.xlsx -o output.xlsx
 Copies column widths and row heights from the first ticket sheet to all others. Optionally also applies font sizes from the Config sheet.
 
 ```bash
-python propagate_layout.py loterie_2026_template.xlsx
-python propagate_layout.py input.xlsx --fonts       # also apply font sizes
-python propagate_layout.py input.xlsx -o output.xlsx
+uv run propagate_layout.py loterie_2026_template.xlsx
+uv run propagate_layout.py input.xlsx --fonts       # also apply font sizes
+uv run propagate_layout.py input.xlsx -o output.xlsx
 ```
 
 ### `export_pdf.py`
@@ -87,8 +81,8 @@ python propagate_layout.py input.xlsx -o output.xlsx
 Exports the ticket sheets to PDF using LibreOffice (the Config sheet is hidden before export).
 
 ```bash
-python export_pdf.py loterie_2026_template.xlsx
-python export_pdf.py input.xlsx -o output.pdf
+uv run export_pdf.py loterie_2026_template.xlsx
+uv run export_pdf.py input.xlsx -o output.pdf
 ```
 
 ## Ticket Layout
